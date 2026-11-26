@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  email        String     @unique
+  passwordHash String
+  isVerified   Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  otps         EmailOtp[]
+  profile      Profile?
+  tasks        UserTask[]
+}
+
+// Only the argon2 hash of the 6-digit code is ever stored (never plaintext).
+model EmailOtp {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  consumed   Boolean  @default(false)
+  lastSentAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Profile {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  mobile       String
+  address      String
+  // Optional: a household customer may have no business at all. Only business
+  // customers (shops, small offices) fill this in.
+  businessName String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Task {
+  id          Int        @id @default(autoincrement())
+  name        String
+  category    String
+  description String
+  users       UserTask[]
+}
+
+model UserTask {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  taskId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, taskId])
+}

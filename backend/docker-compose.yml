@@ -1,0 +1,30 @@
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: padosipro-mailpit
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI -> http://localhost:8025
+    restart: unless-stopped
+
+  backend:
+    build: .
+    container_name: padosipro-backend
+    depends_on:
+      - mailpit
+    ports:
+      - "4000:4000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4000
+      DATABASE_URL: "file:./dev.db"
+      JWT_SECRET: change-me-in-prod
+      OTP_TTL_MINUTES: 10
+      OTP_MAX_ATTEMPTS: 5
+      OTP_RESEND_COOLDOWN_SECONDS: 30
+      RATE_LIMIT_MAX: 100
+      MAIL_TRANSPORT: smtp
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      MAIL_FROM: "PadosiPro <no-reply@padosipro.local>"
+    restart: unless-stopped

@@ -1,0 +1,22 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/.expo/
+**/web-build/
+
+# Env & secrets (never commit real values; ship .env.example instead)
+**/.env
+**/.env.local
+
+# Local database artifacts
+**/*.db
+**/*.db-journal
+
+# Logs & OS cruft
+**/*.log
+**/.DS_Store
+
+# Internal build notes (not part of the deliverable)
+**/BUILD_NOTES.md

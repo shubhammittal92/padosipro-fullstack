@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Padosi Pro",
+    "slug": "padosipro-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "padosipro",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF7F0"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.padosipro.mobile"
+    },
+    "android": {
+      "package": "com.padosipro.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF7F0"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "apiBaseUrl": ""
+    }
+  }
+}
